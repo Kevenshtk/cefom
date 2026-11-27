@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 
 import Inscricao from './pages/inscricao/index.tsx';
+import Adolescentes from './pages/adolescentes/home/index.tsx';
 import Territorios from './pages/territorios/home/index.tsx';
 import Escolas from './pages/escolas/home/index.tsx';
 
@@ -20,6 +21,7 @@ const MainRoutes = () => {
   return (
     <Routes>
       <Route path="/inscricao" element={<Inscricao />} />
+      <Route path="/adolescentes" element={<Adolescentes />}/>
       <Route path="/territorios" element={<Territorios />} />
       <Route path="/escolas" element={<Escolas />} />
 

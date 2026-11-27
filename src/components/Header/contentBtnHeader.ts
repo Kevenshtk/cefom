@@ -17,7 +17,7 @@ const contentBtn: ContentBtn[] = [
     itensDropdown: [
       { text: 'Inscrição', url: '/inscricao' },
       { text: 'Matrícula', url: '/' },
-      { text: 'Listar', url: '/' },
+      { text: 'Listar', url: '/adolescentes' },
     ],
   },
   {
