@@ -1,7 +1,7 @@
 import type { EscolaApiEndereco, EscolaListItem } from './escolas.types';
 import type { CpfStatus } from '../cpf.types';
 
-interface InscricaoFoto {
+export interface InscricaoFoto {
   IdFotoAdolescente: number;
   nomeArquivo: string;
   tipoArquivo: string;
@@ -9,7 +9,7 @@ interface InscricaoFoto {
   fileDownloadUri: string;
 }
 
-interface InscricaoDocumento {
+export interface InscricaoDocumento {
   idDocumento: number;
   cpf: string;
 }
@@ -32,7 +32,17 @@ export interface InscriacaoEscolaridade {
   curso: string;
 }
 
-interface InscriacaoTelefone {
+export interface InscricaoApiInfo {
+  dataInscricao: string;
+  dataFinalizacao: string | null;
+  foto: InscricaoFoto;
+  idInscricao: number;
+  motivoFinalizacao: string | null;
+  numInscricao: number;
+  observacao: string | null;
+}
+
+export interface InscriacaoTelefone {
   idTelefone: number;
   numero: string;
   titular: string;
@@ -78,15 +88,7 @@ export interface InscricaoApiDetails {
   documento: InscricaoDocumento;
   endereco: EscolaApiEndereco;
   escolaridade: InscriacaoEscolaridade;
-  instricao: {
-    dataInscricao: string;
-    dataFinalizacao: string | null;
-    foto: InscricaoFoto;
-    idInscricao: number;
-    motivoFinalizacao: string | null;
-    numInscricao: number;
-    observacao: string | null;
-  };
+  instricao: InscricaoApiInfo;
   telefones: {
     telefoneAdolescente: InscriacaoTelefone;
     telefoneResponsavel: InscriacaoTelefone;
