@@ -7,4 +7,5 @@ export type AdolescenteListResponse =
 export type AdolescenteDetailsResponse =
   | ServiceSuccess<AdolescenteApiDetails>
   | ServiceError;
+export type DeleteAdolescenteResponse = { success: true } | ServiceError;
 

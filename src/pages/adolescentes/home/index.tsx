@@ -1,56 +1,18 @@
 import { Link } from 'react-router-dom';
 
+import { useAdolescentesContext } from '../../../hooks/useAdolescentesContext';
+
 import alert from '../../../utils/alert';
 
 import ListPageLayout from '../../../components/ListPageLayout';
 import DataTable from '../../../components/DataTable';
 import Pagination from '../../../components/Pagination';
 
+import type { AdolescenteListItem } from '../../../types/api/adolescentes.types';
+
 const Adolescentes = () => {
-  const items = [
-    {
-      idAdolescente: 355,
-      nome: 'Beatriz Santos Azevedo',
-      cpf: '600.369.792-01',
-      situacao: 'Matriculado',
-    },
-    {
-      idAdolescente: 252,
-      nome: 'Bianca Cavalcanti Correia',
-      cpf: '168.995.350-09',
-      situacao: 'Matriculado',
-    },
-    {
-      idAdolescente: 152,
-      nome: 'Daniel Silva Costa',
-      cpf: '390.533.447-05',
-      situacao: 'Matriculado',
-    },
-    {
-      idAdolescente: 2,
-      nome: 'João Da Silva',
-      cpf: '111.444.777-35',
-      situacao: 'Matriculado',
-    },
-    {
-      idAdolescente: 502,
-      nome: 'Keven Di Camargo Elpidio',
-      cpf: '356.744.948-60',
-      situacao: 'Inscrito',
-    },
-    {
-      idAdolescente: 402,
-      nome: 'Rebeca Sousa Dias',
-      cpf: '488.609.345-08',
-      situacao: 'Matriculado',
-    },
-    {
-      idAdolescente: 302,
-      nome: 'Vitor Souza Cardoso',
-      cpf: '658.384.745-05',
-      situacao: 'Matriculado',
-    },
-  ];
+const { items, remove, page, setPage, totalPages } =
+    useAdolescentesContext();
 
   const handleDelItem = async (id: number) => {
     const result = await alert.delete();
@@ -63,7 +25,7 @@ const Adolescentes = () => {
       title="Lista de Adolescentes"
       createLink="/territorios/cadastro"
     >
-      <DataTable<TerritorioListItem>
+      <DataTable<AdolescenteListItem>
         data={items}
         columns={[
           { header: 'Nome', accessor: 'nome' },
@@ -73,14 +35,14 @@ const Adolescentes = () => {
         renderActions={(item) => (
           <div className="flex items-center justify-end gap-3">
             <Link
-              to={`/territorios/detalhes/${item.idAdolescente}`}
+              to={`/adolescente/detalhes/${item.idAdolescente}`}
               className="text-primary hover:underline font-medium transition-colors text-sm"
             >
               Detalhes
             </Link>
 
             <Link
-              to={`/territorios/atualizar/${item.idAdolescente}`}
+              to={`/adolescente/atualizar/${item.idAdolescente}`}
               className="text-text-secondary hover:text-text-primary transition-colors text-sm"
             >
               Editar
@@ -94,10 +56,10 @@ const Adolescentes = () => {
             </button>
           </div>
         )}
-        keyField="idTerritorio"
+        keyField="idAdolescente"
       />
 
-      <Pagination page={1} totalPages={1} />
+      <Pagination page={page} totalPages={totalPages} setPage={setPage}/>
     </ListPageLayout>
   );
 };

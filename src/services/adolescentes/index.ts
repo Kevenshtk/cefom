@@ -12,6 +12,7 @@ import type {
 import type {
   AdolescenteListResponse,
   AdolescenteDetailsResponse,
+  DeleteAdolescenteResponse,
 } from '../../types/services/adolescentes.types';
 
 export interface AdolescentesFormData {
@@ -61,24 +62,32 @@ const getAdolescenteById = async (
   id: string
 ): Promise<AdolescenteDetailsResponse> => {
   try {
-    const response = await api.get<AdolescenteApiDetails>(`/territorios/${id}`);
+    const response = await api.get<AdolescenteApiDetails>(`/adolescentes/${id}`);
     return { success: true, data: response.data };
   } catch (error) {
-    return handleError(error, 'Erro ao buscar território');
+    return handleError(error, 'Erro ao buscar adolescente');
   }
 };
 
-const addAdolescente = async () => {}
+/*const addAdolescente = async () => {}
 
-const patchAdolescente = async () => {};
+const patchAdolescente = async () => {};*/
 
-const deleteAdolescentes = async () => {};
+const deleteAdolescentes = async (id: number): Promise<DeleteAdolescenteResponse> => {
+  try {
+    await api.delete(`/adolescentes/${id}`);
+
+    return { success: true };
+  } catch (error) {
+    return handleError(error, 'Erro ao deletar adolescente');
+  }
+};
 
 const adolescentesServices = {
   get: getAdolescentes,
   getById: getAdolescenteById,
-  add: addAdolescente,
-  put: patchAdolescente,
+  /*add: addAdolescente,
+  put: patchAdolescente,*/
   del: deleteAdolescentes,
 };
 
