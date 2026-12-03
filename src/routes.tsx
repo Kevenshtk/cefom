@@ -8,6 +8,7 @@ import Escolas from './pages/escolas/home/index.tsx';
 import CadastroTerritorio from './pages/territorios/cadastrar/index.tsx';
 import CadastroEscola from './pages/escolas/cadastrar/index.tsx';
 
+import DetalhesAdolescentes from './pages/adolescentes/detalhes/index.tsx';
 import DetalhesTerritorio from './pages/territorios/detalhes/index.tsx';
 import DetalhesEscola from './pages/escolas/detalhes/index.tsx';
 
@@ -28,6 +29,10 @@ const MainRoutes = () => {
       <Route path="/territorios/cadastro" element={<CadastroTerritorio />} />
       <Route path="/escolas/cadastro" element={<CadastroEscola />} />
       
+      <Route
+        path="/adolescente/detalhes/:id"
+        element={<DetalhesAdolescentes />}
+      />
       <Route
         path="/territorios/detalhes/:id"
         element={<DetalhesTerritorio />}
